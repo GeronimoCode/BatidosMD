@@ -75,9 +75,7 @@ var prefiereMenosMovimiento = window.matchMedia(
     startAutoplay();
 
 })();
-
-
-/* ---------- ANIMACIONES AL DESPLAZARSE ---------- */
+/* ---------- ANIMACIONES AL DESPLAZARSE (todas las páginas) ---------- */
 
 (function () {
 
@@ -85,40 +83,57 @@ var prefiereMenosMovimiento = window.matchMedia(
 
     if (prefiereMenosMovimiento) return;
 
-    var secciones = document.querySelectorAll("section:not(.hero)");
+    /* Lista de lo que se anima. Lo que no exista en la página se ignora. */
+    var elementos = document.querySelectorAll([
 
+        /* Inicio */
+        ".titulo",
+        ".carta-local",
+        "#gallery",
+        ".menu h2",
+        ".card-container > a",
+        ".waffle",
+        ".instragram",
+        ".visitanos",
+        ".resenas-section",
+
+        /* Nosotros */
+        ".section-nosotros h1",
+        ".section-nosotros h2",
+        ".section-nosotros p",
+        ".section-nosotros .contenedor",
+
+        /* Ubicación */
+        ".section-ubicacion h1",
+        ".section-ubicacion h2",
+        ".section-ubicacion p",
+        ".map-container",
+        ".product-card",
+        ".section-ubicacion > a"
+
+    ].join(", "));
+
+    if (!elementos.length) return;
+
+    /* Se activa al entrar y se desactiva al salir, así la animación
+       se repite al bajar y también al subir. */
     var observador = new IntersectionObserver(function (entradas) {
 
         entradas.forEach(function (entrada) {
-
-            if (entrada.isIntersecting) {
-
-                entrada.target.classList.add("visible");
-
-            } else {
-
-                entrada.target.classList.remove("visible");
-
-            }
-
+            entrada.target.classList.toggle("visible", entrada.isIntersecting);
         });
 
     }, {
-        threshold: 0.12
+        threshold: 0,
+        rootMargin: "0px 0px -8% 0px"
     });
 
-    secciones.forEach(function (seccion, i) {
-
-        seccion.classList.add("animacion-scroll");
-
-        seccion.dataset.lado = i % 2 === 0 ? "izq" : "der";
-
-        observador.observe(seccion);
-
+    elementos.forEach(function (elemento) {
+        elemento.classList.add("scroll-reveal");
+        observador.observe(elemento);
     });
 
 })();
-
 
 /* ---------- MODAL DEL MENÚ ---------- */
 
@@ -342,6 +357,50 @@ var prefiereMenosMovimiento = window.matchMedia(
 
         }
 
+    });
+
+})();
+
+
+
+/* ---------- MENÚ HAMBURGUESA (CELULAR) ---------- */
+
+(function () {
+
+    var boton = document.getElementById("navToggle");
+    var menu = document.getElementById("navMenu");
+
+    if (!boton || !menu) return;
+
+    function abrir(abierto) {
+        menu.classList.toggle("is-open", abierto);
+        boton.classList.toggle("is-open", abierto);
+        boton.setAttribute("aria-expanded", abierto);
+        boton.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+    }
+
+    boton.addEventListener("click", function () {
+        abrir(!menu.classList.contains("is-open"));
+    });
+
+    // Cierra al tocar un enlace
+    menu.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () { abrir(false); });
+    });
+
+    // Cierra al tocar fuera del header
+    document.addEventListener("click", function (e) {
+        if (!e.target.closest("header")) abrir(false);
+    });
+
+    // Cierra con Escape
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") abrir(false);
+    });
+
+    // Si se pasa a pantalla grande, se reinicia
+    window.addEventListener("resize", function () {
+        if (window.innerWidth > 768) abrir(false);
     });
 
 })();

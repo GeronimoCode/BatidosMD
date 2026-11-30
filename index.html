@@ -151,26 +151,28 @@
     </a>
 
     <!-- ENCABEZADO -->
-    <header class="nav">
+   <header class="nav">
 
-        <a href="/">
-            <!-- CAMBIA width/height por las medidas reales del logo (la proporción evita saltos) -->
-            <img src="./IMAGENES/Logos/0Logo (sin fondo).png"
-                 width="150"
-                 height="150"
-                 class="logo"
-                 alt="Logo de Batidos Antioqueños MD">
-        </a>
+    <button class="menu-toggle" id="navToggle"
+            aria-label="Abrir menú" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+    </button>
 
-        <p class="h1">BATIDOS ANTIOQUEÑOS MD</p>
+    <a href="/">
+        <img src="./IMAGENES/Logos/0Logo (sin fondo).png"
+             width="150" height="150" class="logo"
+             alt="Logo de Batidos Antioqueños MD">
+    </a>
 
-        <nav class="CENTRAR" aria-label="Navegación principal">
-            <a href="./index.html">INICIO</a>
-            <a href="./HTML/A-Nosotros.html">NOSOTROS</a>
-            <a href="./HTML/A-Ubicasion.html">UBICACIÓN</a>
-        </nav>
+    <p class="h1">BATIDOS ANTIOQUEÑOS MD</p>
 
-    </header>
+    <nav class="CENTRAR" id="navMenu" aria-label="Navegación principal">
+        <a href="./index.html">INICIO</a>
+        <a href="./HTML/A-Nosotros.html">NOSOTROS</a>
+        <a href="./HTML/A-Ubicasion.html">UBICACIÓN</a>
+    </nav>
+
+</header>
 
     <!-- HERO -->
     <section class="hero" aria-labelledby="hero-titulo">

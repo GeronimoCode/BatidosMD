@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es-CO">
 
@@ -63,7 +62,7 @@
         "name": "Batidos Antioqueños MD",
         "url": "https://batidos-md.vercel.app/",
         "image": "https://batidos-md.vercel.app/IMAGENES/Carta%201.png",
-        "description": "Batidos, jugos, waffles, sodas, micheladas y copas de helado en Santa Fe de Antioquia. Servicio a domicilio disponible."
+        "description": "Batidos, jugos, waffles, sodas, micheladas y copas de helado en Santa Fe de Antioquia. Servicio a domicilio disponible.",
         "telephone": "+573194845289",
         "email": "batidosantioquenosmd@gmail.com",
         "address": {
@@ -99,9 +98,9 @@
             "https://www.facebook.com/profile.php?id=61558666632452"
         ],
         "hasDeliveryMethod": {
-    "@type": "DeliveryMode",
-    "name": "Servicio a domicilio"
-}
+            "@type": "DeliveryMode",
+            "name": "Servicio a domicilio"
+        }
     }
     </script>
 
@@ -122,6 +121,11 @@
     <!-- Encabezado -->
     <header>
 
+        <button class="menu-toggle" id="navToggle"
+                aria-label="Abrir menú" aria-expanded="false" aria-controls="navMenu">
+            <span></span><span></span><span></span>
+        </button>
+
         <a href="../index.html" aria-label="Ir al inicio de Batidos Antioqueños MD">
             <img
                 src="../IMAGENES/Logos/0Logo (sin fondo).png"
@@ -132,7 +136,7 @@
 
         <p>BATIDOS ANTIOQUEÑOS MD</p>
 
-        <nav class="CENTRAR" aria-label="Navegación principal">
+        <nav class="CENTRAR" id="navMenu" aria-label="Navegación principal">
             <a href="../index.html">INICIO</a>
             <a href="A-Nosotros.html" aria-current="page">NOSOTROS</a>
             <a href="A-Ubicasion.html">UBICACIÓN</a>
@@ -303,6 +307,9 @@
         </div>
 
     </footer>
+
+    <!-- JavaScript del menú (ruta con ../ porque esta página está en /HTML) -->
+    <script src="../JS/carrusel.js" defer></script>
 
     <!-- Vercel Analytics -->
     <script defer src="/_vercel/insights/script.js"></script>

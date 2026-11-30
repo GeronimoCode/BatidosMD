@@ -79,3 +79,111 @@ header h1 {
         font-size: 21px !important;
     }
 }
+
+
+/* ---------- MENÚ HAMBURGUESA ---------- */
+
+.menu-toggle {
+  display: none; /* solo se ve en celular */
+}
+
+@media (max-width: 768px) {
+
+  /* Header fijo arriba */
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1100;
+    height: 60px;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 14px;
+    text-align: left;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  }
+
+  /* Evita que el contenido quede tapado por el header */
+  body {
+    padding-top: 60px;
+  }
+
+  html {
+    scroll-padding-top: 70px; /* los enlaces #carta no quedan tapados */
+  }
+
+  /* Logo pequeño a la izquierda */
+  header .logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+  }
+
+  /* Título oculto en celular (el logo ya identifica la marca) */
+  header > p {
+    display: none;
+  }
+
+  /* Botón de 3 rayas, a la derecha */
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 9px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+
+    order: 2;           /* después del logo */
+    margin-left: auto;  /* pegado al extremo derecho */
+  }
+
+  .menu-toggle span {
+    display: block;
+    height: 3px;
+    background: #fff;
+    border-radius: 2px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  /* Se convierte en X al abrir */
+  .menu-toggle.is-open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .menu-toggle.is-open span:nth-child(2) { opacity: 0; }
+  .menu-toggle.is-open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+  /* Menú desplegable debajo del header */
+  .CENTRAR {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    max-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    background: linear-gradient(to right, var(--carta2-color), var(--carta1-color));
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+    transition: max-height 0.35s ease, visibility 0.35s;
+  }
+
+  .CENTRAR.is-open {
+    max-height: 260px;
+    visibility: visible;
+  }
+
+  .CENTRAR a {
+    padding: 15px;
+    text-align: center;
+    font-size: 18px;
+  }
+}

@@ -1,53 +1,53 @@
-
 /* ========================================
    ESTILOS DE LA PÁGINA DE UBICACIÓN
 ======================================== */
 
 .section-ubicacion {
-    width: 100%;
-    padding: 40px 6% 60px;
-    background-color: #fff;
-    text-align: center;
+  width: 100%;
+  padding: 40px 6% 60px;
+  background-color: #fff;
+  text-align: center;
 }
 
 /* ========================================
    TÍTULOS
 ======================================== */
 
+.section-ubicacion h1,
 .section-ubicacion h2 {
-    display: table;
-    width: fit-content;
-    max-width: 100%;
-    margin: 45px auto 25px;
-    padding: 15px 30px;
-    background: linear-gradient(135deg, #ffe0f2, #f8c5e9);
-    color: #8c2875 !important;
-    border-radius: 15px;
-    box-shadow: 0 4px 12px rgba(180, 65, 145, 0.15);
-    font-size: 2em;
-    line-height: 1.4;
+  display: table;
+  width: fit-content;
+  max-width: 100%;
+  margin: 45px auto 25px;
+  padding: 15px 30px;
+  background: linear-gradient(135deg, #ffe0f2, #f8c5e9);
+  color: #8c2875 !important;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(180, 65, 145, 0.15);
+  font-size: 2em;
+  line-height: 1.4;
 }
 
-/* Colores individuales para los títulos */
+/* El h1 es el primer título (rosado). Los h2 cambian de color en orden */
+
+.section-ubicacion h2:nth-of-type(1) {
+  background: linear-gradient(135deg, #e0f3ff, #c7e8ff);
+  color: #17628c !important;
+}
 
 .section-ubicacion h2:nth-of-type(2) {
-    background: linear-gradient(135deg, #e0f3ff, #c7e8ff);
-    color: #17628c !important;
+  background: linear-gradient(135deg, #e4f8e9, #c9efd3);
+  color: #28643a !important;
 }
 
 .section-ubicacion h2:nth-of-type(3) {
-    background: linear-gradient(135deg, #e4f8e9, #c9efd3);
-    color: #28643a !important;
+  background: linear-gradient(135deg, #fff0d9, #ffdfb5);
+  color: #99501f !important;
 }
 
 .section-ubicacion h2:nth-of-type(4) {
-    background: linear-gradient(135deg, #fff0d9, #ffdfb5);
-    color: #99501f !important;
-}
-
-.section-ubicacion h2:nth-of-type(5) {
-    background: linear-gradient(135deg, #eee5ff, #dcd0ff);
-    color: #6540a0 !important;
+  background: linear-gradient(135deg, #eee5ff, #dcd0ff);
+  color: #6540a0 !important;
 }
 
 /* ========================================
@@ -55,15 +55,28 @@
 ======================================== */
 
 .section-ubicacion p {
-    max-width: 950px;
-    margin: 15px auto;
-    font-size: 1.1em;
-    line-height: 1.8;
-    color: #333;
+  max-width: 950px;
+  margin: 15px auto;
+  font-size: 1.1em;
+  line-height: 1.8;
+  color: #333;
 }
 
 .section-ubicacion strong {
-    color: #8c4608;
+  color: #8c4608;
+}
+
+/* Enlaces dentro de los párrafos (teléfono y correo) */
+
+.section-ubicacion p a {
+  color: #8c2875;
+  font-weight: bold;
+  text-decoration: none;
+  overflow-wrap: anywhere; /* el correo largo no se sale en celular */
+}
+
+.section-ubicacion p a:hover {
+  text-decoration: underline;
 }
 
 /* ========================================
@@ -71,23 +84,23 @@
 ======================================== */
 
 .map-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 35px auto;
-    width: 90%;
-    max-width: 1000px;
-    height: 550px;
-    background-color: white;
-    border-radius: 15px;
-    overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 35px auto;
+  width: 90%;
+  max-width: 1000px;
+  height: 550px;
+  background-color: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .map-container iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
+  width: 100%;
+  height: 100%;
+  border: none;
 }
 
 /* ========================================
@@ -95,21 +108,21 @@
 ======================================== */
 
 .section-ubicacion > a {
-    display: inline-block;
-    margin: 15px 8px;
-    padding: 14px 25px;
-    background-color: #f25ee8;
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-    border-radius: 25px;
-    transition: 0.3s ease;
+  display: inline-block;
+  margin: 15px 8px;
+  padding: 14px 25px;
+  background-color: #f25ee8;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 25px;
+  transition: 0.3s ease;
 }
 
 .section-ubicacion > a:hover {
-    background-color: #d83acb;
-    transform: translateY(-3px);
-    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+  background-color: #d83acb;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
 }
 
 /* ========================================
@@ -117,91 +130,77 @@
 ======================================== */
 
 .section-ubicacion .product-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-    max-width: 1100px;
-    margin: 30px auto;
-    padding: 0;
-    list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0;
+  list-style: none;
 }
 
 .product-card {
-    padding: 28px 20px;
-    border-radius: 15px;
-    text-align: center;
-    line-height: 1.7;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.10);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  padding: 28px 20px;
+  border-radius: 15px;
+  text-align: center;
+  line-height: 1.7;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .product-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 9px 18px rgba(0, 0, 0, 0.16);
+  transform: translateY(-7px);
+  box-shadow: 0 9px 18px rgba(0, 0, 0, 0.16);
 }
 
 .product-card strong {
-    display: block;
-    margin-bottom: 10px;
-    font-size: 1.25em;
+  display: block;
+  margin-bottom: 10px;
+  font-size: 1.25em;
 }
 
 /* Colores de las tarjetas */
 
 .product-card:nth-child(1) {
-    background-color: #fff0d9;
+  background-color: #fff0d9;
 }
 
 .product-card:nth-child(2) {
-    background-color: #e5f8e9;
+  background-color: #e5f8e9;
 }
 
 .product-card:nth-child(3) {
-    background-color: #ffe5ef;
+  background-color: #ffe5ef;
 }
 
 .product-card:nth-child(4) {
-    background-color: #e4f5ff;
+  background-color: #e4f5ff;
 }
 
 .product-card:nth-child(5) {
-    background-color: #fff0e5;
+  background-color: #fff0e5;
 }
 
 .product-card:nth-child(6) {
-    background-color: #f0e8ff;
+  background-color: #f0e8ff;
 }
 
-/* ========================================
-   ANIMACIONES AL HACER SCROLL
-======================================== */
-
-.scroll-reveal {
-    opacity: 0;
-    transform: translateY(35px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-}
-
-.scroll-reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
 
 /* ========================================
    RESPONSIVE - TABLET
 ======================================== */
 
 @media (max-width: 850px) {
+  .section-ubicacion .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
-    .section-ubicacion .product-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .map-container {
-        width: 100%;
-        height: 450px;
-    }
-
+  .map-container {
+    width: 100%;
+    height: 450px;
+  }
 }
 
 /* ========================================
@@ -209,36 +208,35 @@
 ======================================== */
 
 @media (max-width: 550px) {
+  .section-ubicacion {
+    padding: 25px 18px 45px;
+  }
 
-    .section-ubicacion {
-        padding: 25px 18px 45px;
-    }
+  .section-ubicacion h1,
+  .section-ubicacion h2 {
+    font-size: 1.35em;
+    padding: 12px 18px;
+    margin: 35px auto 20px;
+  }
 
-    .section-ubicacion h2 {
-        font-size: 1.35em;
-        padding: 12px 18px;
-        margin: 35px auto 20px;
-    }
+  .section-ubicacion p {
+    font-size: 1em;
+  }
 
-    .section-ubicacion p {
-        font-size: 1em;
-    }
+  .section-ubicacion .product-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
 
-    .section-ubicacion .product-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-    }
+  .product-card {
+    padding: 24px 18px;
+  }
 
-    .product-card {
-        padding: 24px 18px;
-    }
-
-    .map-container {
-        height: 350px;
-        width: 100%;
-        margin: 25px auto;
-    }
-
+  .map-container {
+    height: 350px;
+    width: 100%;
+    margin: 25px auto;
+  }
 }
 
 /* ========================================
@@ -246,17 +244,136 @@
 ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
+  .scroll-reveal,
+  .product-card,
+  .product-card.scroll-reveal,
+  .section-ubicacion > a {
+    transition: none;
+  }
 
-    .scroll-reveal,
-    .product-card,
-    .section-ubicacion > a {
-        transition: none;
-    }
-
-    .scroll-reveal {
-        opacity: 1;
-        transform: none;
-    }
-
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
 
+/* ========================================
+   MENÚ HAMBURGUESA
+======================================== */
+
+.menu-toggle {
+  display: none; /* solo se ve en celular */
+}
+
+@media (max-width: 768px) {
+  /* Header fijo arriba */
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1100;
+    height: 60px;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 14px;
+    text-align: left;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  }
+
+  /* Evita que el contenido quede tapado por el header */
+  body {
+    padding-top: 60px;
+  }
+
+  html {
+    scroll-padding-top: 70px;
+  }
+
+  /* Logo pequeño a la izquierda */
+  header .logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+  }
+
+  /* Título del encabezado oculto en celular (el logo ya identifica la marca) */
+  header .h1 {
+    display: none;
+  }
+
+  /* Botón de 3 rayas, a la derecha */
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 9px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    order: 2;
+    margin-left: auto;
+  }
+
+  .menu-toggle span {
+    display: block;
+    height: 3px;
+    background: #fff;
+    border-radius: 2px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    transition:
+      transform 0.3s ease,
+      opacity 0.3s ease;
+  }
+
+  /* Se convierte en X al abrir */
+  .menu-toggle.is-open span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  .menu-toggle.is-open span:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-toggle.is-open span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  /* Menú desplegable debajo del header */
+  .CENTRAR {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    max-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    background: linear-gradient(
+      to right,
+      var(--carta2-color),
+      var(--carta1-color)
+    );
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+    transition:
+      max-height 0.35s ease,
+      visibility 0.35s;
+  }
+
+  .CENTRAR.is-open {
+    max-height: 260px;
+    visibility: visible;
+  }
+
+  .CENTRAR a {
+    padding: 15px;
+    text-align: center;
+    font-size: 18px;
+  }
+}

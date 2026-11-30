@@ -769,13 +769,14 @@ figure {
   }
 }
 
-/* ---------- INSTAGRAM Y TIKTOK ---------- */
+/*! ----------! !INSTAGRAM Y TIKTOK ---------- */
 
 .instragram {
   background-color: #fecce3;
   color: black;
   text-align: center;
   border-radius: 8px;
+  padding-bottom: 30px; /* espacio rosado debajo de la última foto */
 }
 
 .instragram .texto h2 {
@@ -1078,22 +1079,27 @@ footer .redes-sociales {
     font-size: 20px;
   }
 }
+/* ---------- ANIMACIÓN AL HACER SCROLL (todas las páginas) ---------- */
 
-/* ---------- ANIMACIÓN AL HACER SCROLL ---------- */
-
-.animacion-scroll {
+.scroll-reveal {
   opacity: 0;
-  transform: translateX(-48px) scale(0.97);
-  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform: translateY(35px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
 }
 
-.animacion-scroll[data-lado="der"] {
-  transform: translateX(48px) scale(0.97);
-}
-
-.animacion-scroll.visible {
+.scroll-reveal.visible {
   opacity: 1;
-  transform: none;
+  transform: translateY(0);
+}
+
+/* Las tarjetas de Ubicación conservan su efecto al pasar el cursor */
+.product-card.scroll-reveal {
+  transition: opacity 0.8s ease, transform 0.5s ease, box-shadow 0.3s ease;
+}
+
+.product-card.scroll-reveal.visible:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 9px 18px rgba(0, 0, 0, 0.16);
 }
 
 /* ---------- RESPETAR "REDUCIR MOVIMIENTO" ---------- */
@@ -1110,12 +1116,11 @@ footer .redes-sociales {
     transition-duration: 0.01ms !important;
   }
 
-  .animacion-scroll {
+  .scroll-reveal {
     opacity: 1;
     transform: none;
   }
 }
-
 
 /* ========================================
    TÍTULO DEL ENCABEZADO EN TODAS LAS PÁGINAS
@@ -1134,4 +1139,141 @@ header h1 {
     header h1 {
         font-size: 21px;
     }
+}
+
+/* ---------- MENÚ HAMBURGUESA ---------- */
+
+.menu-toggle {
+  display: none; /* solo se ve en celular */
+}
+
+@media (max-width: 768px) {
+
+  /* Header fijo arriba */
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1100;
+    height: 60px;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 14px;
+    text-align: left;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  }
+
+  /* Evita que el contenido quede tapado por el header */
+  body {
+    padding-top: 60px;
+  }
+
+  html {
+    scroll-padding-top: 70px; /* los enlaces #carta no quedan tapados */
+  }
+
+  /* Logo pequeño al lado de las 3 rayas */
+  header .logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+  }
+
+  /* Título oculto en celular (el logo ya identifica la marca) */
+  header .h1 {
+    display: none;
+  }
+
+  /* Botón de 3 rayas */
+    .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 9px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+
+    order: 2;           /* lo manda después del logo */
+    margin-left: auto;  /* lo empuja al extremo derecho */
+  }
+
+  .menu-toggle span {
+    display: block;
+    height: 3px;
+    background: #fff;
+    border-radius: 2px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  /* Se convierte en X al abrir */
+  .menu-toggle.is-open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .menu-toggle.is-open span:nth-child(2) { opacity: 0; }
+  .menu-toggle.is-open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+  /* Menú desplegable debajo del header */
+  .CENTRAR {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    max-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    background: linear-gradient(to right, var(--carta2-color), var(--carta1-color));
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+    transition: max-height 0.35s ease, visibility 0.35s;
+  }
+
+  .CENTRAR.is-open {
+    max-height: 260px;
+    visibility: visible;
+  }
+
+  .CENTRAR a {
+    padding: 15px;
+    text-align: center;
+    font-size: 18px;
+  }
+}
+
+/* ---------- ESPACIO LATERAL DE LAS SECCIONES EN CELULAR ---------- */
+
+@media (max-width: 600px) {
+
+  /* Secciones del inicio: un respiro a cada lado */
+  .carta-local,
+  .menu,
+  .waffle,
+  .instragram,
+  .visitanos,
+  .resenas-section {
+    margin-left: 8px;
+    margin-right: 8px;
+  }
+
+  /* La galería tenía width: 100% y tocaba los bordes */
+  #gallery {
+    width: calc(100% - 32px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Estas dos secciones no tenían esquinas redondeadas;
+     ahora que quedan separadas del borde se ven mejor con ellas */
+  .visitanos,
+  .resenas-section {
+    border-radius: 12px;
+  }
 }
