@@ -109,7 +109,17 @@ var prefiereMenosMovimiento = window.matchMedia(
         ".section-ubicacion p",
         ".map-container",
         ".product-card",
-        ".section-ubicacion > a"
+        ".section-ubicacion > a",
+
+        /* Inicio y Blog */
+        ".stats",
+        ".stat",
+        ".blog-card",
+        ".articulo",
+        ".articulo h1",
+        ".articulo__intro",
+        ".receta",
+        ".articulo__cta",
 
     ].join(", "));
 

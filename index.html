@@ -170,6 +170,7 @@
         <a href="./index.html">INICIO</a>
         <a href="./HTML/A-Nosotros.html">NOSOTROS</a>
         <a href="./HTML/A-Ubicasion.html">UBICACIÓN</a>
+        <a href="../HTML/blog-batidos-para-el-calor.html">BLOG</a>
     </nav>
 
 </header>
@@ -212,9 +213,10 @@
             momentos especiales.
         </p>
 
-        <p class="hero__hours">
-            Todos los días de 2:00 p. m. a 10:00 p. m.
-        </p>
+       <p class="estado" id="estadoAbierto" role="status" aria-live="polite">
+  <span class="estado__punto" aria-hidden="true"></span>
+  <span class="estado__texto">Todos los días de 2:00 p. m. a 10:00 p. m.</span>
+</p>
 
             <div class="hero__actions">
 
@@ -235,9 +237,37 @@
 
     </section>
 
+
+    <!-- CONTADORES -->
+<section class="stats" aria-label="Datos de Batidos Antioqueños MD">
+  <div class="stat">
+    <span class="stat__num" data-target="200" data-prefix="+">0</span>
+    <span class="stat__label">batidos servidos</span>
+  </div>
+  <div class="stat">
+    <span class="stat__num" data-target="5.0" data-decimals="1">0</span>
+    <span class="stat__label">★ en Google</span>
+  </div>
+  <div class="stat">
+    <span class="stat__num" data-target="100" data-suffix="%">0</span>
+    <span class="stat__label">fruta natural</span>
+  </div>
+</section>
+
+
     <br><br>
 
+
+    <section aria-labelledby="blog-titulo">
+  <h2 id="blog-titulo" style="text-align:center">Del blog</h2>
+  <a class="blog-card" href="./HTML/blog-batidos-para-el-calor.html">
+    <h3>3 batidos para el calor de Santa Fe de Antioquia</h3>
+    <p>Recetas fáciles y refrescantes para preparar en casa. Leer más →</p>
+  </a>
+</section>
+
     <main>
+        <br><br>
 
         <!-- CARTA -->
         <h2 class="titulo" id="carta">
@@ -874,6 +904,8 @@
 
     <!-- JAVASCRIPT -->
     <script src="./JS/carrusel.js" defer></script>
+     <script src="./JS/contador.js" defer></script>
+     <script src="./JS/abierto.js" defer></script>
 
     <!-- VERCEL ANALYTICS -->
     <script defer src="/_vercel/insights/script.js"></script>
